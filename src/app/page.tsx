@@ -73,6 +73,7 @@ export default function Home() {
         {/* C1-F2 Merged: Nomad Maxing (4x2) */}
         <div className="col-span-4 row-span-2">
           <NomadMaxingCard
+            link="https://travelmaxxing.app"
             onMouseEnter={() => handleMouseEnter('nomadmaxing')}
             onMouseLeave={() => handleMouseLeave()}/>
         </div>
@@ -195,7 +196,7 @@ export default function Home() {
         <div className="col-span-2 row-span-2">
           <SocialCard
             platform="linkedin"
-            link="https://linkedin.com/in/baptistepierre"
+            link="https://www.linkedin.com/in/baptiste-pierre-professional-it/"
             onMouseEnter={() => handleMouseEnter('linkedin')}
             onMouseLeave={() => handleMouseLeave()}
           />
@@ -236,7 +237,7 @@ export default function Home() {
         {/* Curify Card - C1 to F1 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
           <CurifyCard
-            link="https://curify.app"
+            link="https://curify.be"
             onMouseEnter={() => handleMouseEnter('curify')}
             onMouseLeave={() => handleMouseLeave()}
           />
@@ -254,6 +255,7 @@ export default function Home() {
         {/* NomadMaxing Card - A2 to D2 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
           <NomadMaxingCard
+            link="https://travelmaxxing.app"
             onMouseEnter={() => handleMouseEnter('nomadmaxing')}
             onMouseLeave={() => handleMouseLeave()}/>
         </div>
@@ -274,7 +276,7 @@ export default function Home() {
         <div className="col-span-2 row-span-1">
           <SocialCard
             platform="linkedin"
-            link="https://linkedin.com/in/baptistepierre"
+            link="https://www.linkedin.com/in/baptiste-pierre-professional-it/"
             onMouseEnter={() => handleMouseEnter('linkedin')}
             onMouseLeave={() => handleMouseLeave()}
           />
@@ -357,14 +359,15 @@ export default function Home() {
               // Define which cards have visitable URLs
               const urls = {
                 'mail': 'mailto:baptiste@refinedware.com?subject=IT%20Project%20Inquiry&body=Hi%20Baptiste%2C%0A%0AI%20have%20an%20IT%20project%20and%20would%20like%20to%20discuss%20working%20with%20you.%0A%0A',
-                'curify': 'https://curify.app',
+                'curify': 'https://curify.be',
                 'refinedware': 'https://refinedware.com',
                 'vanpeltventures': 'https://vanpeltventures.org',
+                'nomadmaxing': 'https://travelmaxxing.app',
                 'travel': 'https://x.com/VanpeltVentures',
                 'x': 'https://x.com/VanpeltVentures',
                 'instagram': 'https://instagram.com/vanpeltventures',
                 'youtube': 'https://youtube.com/@vanpeltventures',
-                'linkedin': 'https://linkedin.com/in/baptistepierre',
+                'linkedin': 'https://www.linkedin.com/in/baptiste-pierre-professional-it/',
                 'github': 'https://github.com/bapierre'
               }
 
@@ -474,7 +477,7 @@ export default function Home() {
               selectCard('nomadmaxing')
             }}
           >
-            <NomadMaxingCard />
+            <NomadMaxingCard link="https://travelmaxxing.app" />
           </div>
 
           <div

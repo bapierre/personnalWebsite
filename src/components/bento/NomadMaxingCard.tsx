@@ -1,18 +1,26 @@
 'use client'
 
 interface NomadMaxingCardProps{
+  link?: string
   onMouseEnter?: () => void
   onMouseLeave?: () => void
 }
 
-export default function NomadMaxingCard({ onMouseEnter, onMouseLeave }: NomadMaxingCardProps) {
+export default function NomadMaxingCard({ link, onMouseEnter, onMouseLeave }: NomadMaxingCardProps) {
+  const handleClick = () => {
+    if (link) {
+      window.open(link, '_blank')
+    }
+  }
+
   return (
     <div
       className="h-full bg-gradient-to-br from-orange-500/70 to-orange-600/80 backdrop-blur-lg border border-white/60 rounded-3xl flex items-center justify-center text-white transition-all duration-500 hover:scale-[1.02] hover:shadow-white/30 hover:border-white/70 group cursor-pointer shadow-2xl shadow-black/20 overflow-hidden relative"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onClick={handleClick}
       style={{
-        backgroundImage: `url('/assets/comingsoon.jpg')`,
+        backgroundImage: `url('/assets/travelmaxxing.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
