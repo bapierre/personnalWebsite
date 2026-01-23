@@ -73,7 +73,7 @@ export default function Home() {
         {/* C1-F2 Merged: Nomad Maxing (4x2) */}
         <div className="col-span-4 row-span-2">
           <NomadMaxingCard
-            link="https://travelmaxxing.app"
+            link="https://travelmaxing.app"
             onMouseEnter={() => handleMouseEnter('nomadmaxing')}
             onMouseLeave={() => handleMouseLeave()}/>
         </div>
