@@ -8,8 +8,9 @@ import TravelCard from '@/components/bento/TravelCard'
 import MRRCard from '@/components/bento/MRRCard'
 import CurifyCard from '@/components/bento/CurifyCard'
 import RefinedwareCard from '@/components/bento/RefinedwareCard'
+import ContextBoardCard from '@/components/bento/ContextBoardCard'
 import NomadMaxingCard from '@/components/bento/NomadMaxingCard'
-import VanpeltVenturesCard from '@/components/bento/VanpeltVenturesCard'
+import MarketiStatsCard from '@/components/bento/MarketiStatsCard'
 import { useHoverState } from '@/hooks/useHoverState'
 import { useTapToSelectHover } from '@/hooks/useScrollBasedHover'
 
@@ -88,11 +89,11 @@ export default function Home() {
           />
         </div>
 
-        {/* I1-M2 Merged: VanpeltVentures.org (5x2) */}
+        {/* I1-M2 Merged: MarketiStats (5x2) */}
         <div className="col-span-5 row-span-2">
-          <VanpeltVenturesCard
-           link="https://vanpeltventures.org"
-            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
+          <MarketiStatsCard
+            link="https://marketistats.com"
+            onMouseEnter={() => handleMouseEnter('marketistats')}
             onMouseLeave={() => handleMouseLeave()} />
         </div>
 
@@ -165,11 +166,11 @@ export default function Home() {
         {/* N7-P7 are part of the placeholder block above */}
 
         {/* Row 8 */}
-        {/* A8-D9 Merged: Refinedware.com (4x2) */}
+        {/* A8-D9 Merged: ContextBoard Studio (4x2) */}
         <div className="col-span-4 row-span-2">
-          <RefinedwareCard
-            link="https://refinedware.com"
-            onMouseEnter={() => handleMouseEnter('refinedware')}
+          <ContextBoardCard
+            link="https://contextboard.studio"
+            onMouseEnter={() => handleMouseEnter('contextboard')}
             onMouseLeave={() => handleMouseLeave()} />
         </div>
 
@@ -314,21 +315,21 @@ export default function Home() {
         {/* Row 5 - MRR card continues, Travel card continues */}
         {/* A5-B5 occupied by MRR card above */}
 
-        {/* Refinedware Card - C5 to F5 (4 wide × 1 tall) */}
+        {/* ContextBoard Card - C5 to F5 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
-          <RefinedwareCard
-            link="https://refinedware.com"
-            onMouseEnter={() => handleMouseEnter('refinedware')}
+          <ContextBoardCard
+            link="https://contextboard.studio"
+            onMouseEnter={() => handleMouseEnter('contextboard')}
             onMouseLeave={() => handleMouseLeave()} />
         </div>
         {/* G5-H5 occupied by Travel card above */}
 
         {/* Row 6 - Travel card continues, so only A6-F6 available */}
-        {/* VanpeltVentures Card - A6 to D6 (4 wide × 1 tall) */}
+        {/* MarketiStats Card - A6 to D6 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
-          <VanpeltVenturesCard
-            link="https://vanpeltventures.org"
-            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
+          <MarketiStatsCard
+            link="https://marketistats.com"
+            onMouseEnter={() => handleMouseEnter('marketistats')}
             onMouseLeave={() => handleMouseLeave()} />
         </div>
 
@@ -360,8 +361,8 @@ export default function Home() {
               const urls = {
                 'mail': 'mailto:baptiste@refinedware.com?subject=IT%20Project%20Inquiry&body=Hi%20Baptiste%2C%0A%0AI%20have%20an%20IT%20project%20and%20would%20like%20to%20discuss%20working%20with%20you.%0A%0A',
                 'curify': 'https://curify.be',
-                'refinedware': 'https://refinedware.com',
-                'vanpeltventures': 'https://vanpeltventures.org',
+                'contextboard': 'https://contextboard.studio',
+                'marketistats': 'https://marketistats.com',
                 'nomadmaxing': 'https://travelmaxxing.app',
                 'travel': 'https://x.com/VanpeltVentures',
                 'x': 'https://x.com/VanpeltVentures',
@@ -485,10 +486,10 @@ export default function Home() {
             onClick={(e) => {
               e.preventDefault()
               e.stopPropagation()
-              selectCard('vanpeltventures')
+              selectCard('marketistats')
             }}
           >
-            <VanpeltVenturesCard link="https://vanpeltventures.org" />
+            <MarketiStatsCard link="https://marketistats.com" />
           </div>
 
           <div
@@ -496,10 +497,10 @@ export default function Home() {
             onClick={(e) => {
               e.preventDefault()
               e.stopPropagation()
-              selectCard('refinedware')
+              selectCard('contextboard')
             }}
           >
-            <RefinedwareCard link="https://refinedware.com" />
+            <ContextBoardCard link="https://contextboard.studio" />
           </div>
 
           <div

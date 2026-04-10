@@ -39,26 +39,37 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     backgroundColor: "from-blue-500/70 to-blue-600/80"
   }
 
-  // VanpeltVentures.org-specific content
-  const vanpeltVenturesContent = {
-    title: "VanpeltVenture.org - A Saas starter fundation for display which once perfected might become open sourced",
-    subtitle: "Spare 3 months of boilerplate code, get started now",
-    location: "🌍 Worlwide",
-    status: "Currently building",
-    description: "There is a common base to every startup : this is it. If every launch could spare the time lost in the creation of that base people would have more time to build qualitative Saas",
-    backgroundImage: "url('/assets/vanpeltVentures.png')",
-    backgroundColor: "from-blue-500/70 to-blue-600/80"
+  // ContextBoard Studio-specific content
+  const contextboardContent = {
+    title: "ContextBoard Studio - Free online storyboard maker",
+    subtitle: "For YouTubers, filmmakers, and video creators",
+    location: "🌍 Worldwide",
+    status: "Live",
+    description: "ContextBoard Studio is a web-based storyboard and script editor that lets creators compose panels using a 3D scene builder, drag-and-drop assets, and AI-powered shot suggestions. Export print-ready PDFs. Free plan available, Pro from $9/month.",
+    backgroundImage: undefined,
+    backgroundColor: "from-slate-700/80 to-gray-900/90"
   }
 
-  // Coming soon-specific content
-  const comingSoonContent = {
-    title: "Coming soon - A Saas to maximize travel returns",
-    subtitle: "Organized trips shouldn't be that expensive",
-    location: "🌍 Worlwide",
-    status: "Currently building",
-    description: "Travel agencies cost a fortune to travelers so you plan yourself ! But planning yourself isn't easy and big mistakes can be made while planning. Don't worry I got you ! Wait and see !",
-    backgroundImage: "url('/assets/comingsoon.jpg')",
-    backgroundColor: "from-blue-500/70 to-blue-600/80"
+  // MarketiStats-specific content
+  const marketistatsContent = {
+    title: "MarketiStats - Handle All Your Marketing In One Place",
+    subtitle: "All-in-one analytics dashboard for SaaS founders",
+    location: "🌍 Worldwide",
+    status: "Live",
+    description: "MarketiStats aggregates data from social media, SEO audits, outreach campaigns, affiliate links, and paid ads into a single unified dashboard with AI-powered insights — so you stop switching between 10 tools and start making better decisions.",
+    backgroundImage: undefined,
+    backgroundColor: "from-violet-500/70 to-purple-600/80"
+  }
+
+  // TravelMaxing-specific content
+  const nomadMaxingContent = {
+    title: "TravelMaxing - Plan smarter multi-destination trips",
+    subtitle: "Weather insights, visa requirements, cost-of-living data & a nomad community",
+    location: "🌍 Worldwide",
+    status: "Live",
+    description: "TravelMaxing is a web-based travel planning platform built for digital nomads and long-term travelers. Explore 195+ countries on an interactive 3D globe, compare cost of living across 330+ cities, check visa requirements by passport, and connect with other travelers on the road.",
+    backgroundImage: "url('/assets/travelmaxxing.png')",
+    backgroundColor: "from-orange-500/70 to-orange-600/80"
   }
 
   // Coming soon-specific content
@@ -151,10 +162,12 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
       return curifyContent;
     case 'refinedware':
       return refinedwareContent;
-    case 'vanpeltventures':
-      return vanpeltVenturesContent;
+    case 'contextboard':
+      return contextboardContent;
+    case 'marketistats':
+      return marketistatsContent;
     case 'nomadmaxing':
-      return comingSoonContent;
+      return nomadMaxingContent;
     case 'mrr':
       return MRRContent;
     case 'mail':
