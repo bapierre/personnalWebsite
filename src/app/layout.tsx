@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
       'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and ContextBoard Studio. Available for freelance projects worldwide.',
-    images: [{ url: 'https://vanpelt.io/assets/logo.png' }],
+    images: [{ url: 'https://vanpelt.io/assets/vanpeltVentures.png' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
       'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and ContextBoard Studio. Available for freelance projects worldwide.',
-    images: ['https://vanpelt.io/assets/logo.png'],
+    images: ['https://vanpelt.io/assets/vanpeltVentures.png'],
   },
   icons: {
     icon: '/assets/logo.png',
