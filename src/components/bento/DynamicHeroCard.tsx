@@ -91,7 +91,8 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Always available",
     description: "I've set the goal for myself to meet as many entrepreneurs as possible during my escape to Asia so if you're around let's meet ! And if you're cool with it let's make it into videos for our social medias !",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-purple-500/75 to-indigo-500/80 backdrop-blur-lg"
+    backgroundColor: "bg-gradient-to-br from-purple-500/75 to-indigo-500/80 backdrop-blur-lg",
+    embedUrl: "https://travelmaxing.app/embed/6955146d4d65a440b891c00a?key=fde1eb19-6ec3-40ac-a3ec-c1d3fd7e1c94"
   }
 
   // Coming soon-specific content
@@ -156,6 +157,9 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     backgroundColor: "bg-gradient-to-br from-gray-700/75 to-gray-900/80 backdrop-blur-lg"
   }
 
+  // Embed URL for travel hover
+  const embedUrl = currentHover === 'travel' ? travelContent.embedUrl : undefined
+
   // Select content based on hover state
   const content = (() => {switch(currentHover){
     case 'curify':
@@ -212,52 +216,75 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
       {/* Inner glass reflection */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-30 rounded-3xl pointer-events-none group-hover:opacity-40 transition-opacity duration-700 ease-in-out"></div>
 
-      {/* Mobile Layout: Image top-left, title/subtitle beside it, paragraph below */}
-      <div className="relative z-10 w-full md:hidden">
-        {/* Top section: Image + Title/Subtitle */}
-        <div className={`flex items-start gap-3 mb-3 transition-all duration-500 ${showPicture ? '' : 'justify-center'}`}>
-          {showPicture && (
-            <div className="flex-shrink-0 transition-all duration-500">
-              <div className="relative">
-                <img
-                  src="/assets/me.png?v=4"
-                  alt="Baptiste Pierre"
-                  className="w-16 h-16 object-cover rounded-xl shadow-xl ring-2 ring-white/30"
-                  style={{ objectPosition: 'center 20%' }}
-                />
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-lg"></div>
+      {/* Mobile Layout */}
+      {embedUrl ? (
+        <div className="relative z-10 w-full h-full md:hidden">
+          <iframe
+            src={embedUrl}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            style={{ borderRadius: '12px', border: 'none' }}
+          />
+        </div>
+      ) : (
+        <div className="relative z-10 w-full md:hidden">
+          {/* Top section: Image + Title/Subtitle */}
+          <div className={`flex items-start gap-3 mb-3 transition-all duration-500 ${showPicture ? '' : 'justify-center'}`}>
+            {showPicture && (
+              <div className="flex-shrink-0 transition-all duration-500">
+                <div className="relative">
+                  <img
+                    src="/assets/me.png?v=4"
+                    alt="Baptiste Pierre"
+                    className="w-16 h-16 object-cover rounded-xl shadow-xl ring-2 ring-white/30"
+                    style={{ objectPosition: 'center 20%' }}
+                  />
+                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-lg"></div>
+                </div>
+              </div>
+            )}
+
+            {/* Title and subtitle container */}
+            <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
+              <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
+                {content.title}
+              </h1>
+
+              <p className={`text-sm mb-2 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
+                {content.subtitle}
+              </p>
+
+              <div className={`flex items-center gap-2 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+                <span className={`text-xs transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
+                <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
+                <span className={`text-xs font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
               </div>
             </div>
-          )}
+          </div>
 
-          {/* Title and subtitle container */}
-          <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-            <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
-              {content.title}
-            </h1>
-
-            <p className={`text-sm mb-2 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
-              {content.subtitle}
+          {/* Bottom section: Full-width description */}
+          <div className={`transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
+            <p className={`text-xs leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
+              {content.description}
             </p>
-
-            <div className={`flex items-center gap-2 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-              <span className={`text-xs transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
-              <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
-              <span className={`text-xs font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
-            </div>
           </div>
         </div>
-
-        {/* Bottom section: Full-width description */}
-        <div className={`transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-          <p className={`text-xs leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
-            {content.description}
-          </p>
-        </div>
-      </div>
+      )}
 
       {/* Desktop/Tablet Layout: Side-by-side */}
-      <div className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
+      {embedUrl ? (
+        <div className="relative z-10 hidden md:flex items-center w-full h-full">
+          <iframe
+            src={embedUrl}
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            style={{ borderRadius: '12px', border: 'none' }}
+          />
+        </div>
+      ) : (
+        <div className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
         {/* Profile Picture - conditionally rendered */}
         {showPicture && (
           <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
@@ -273,26 +300,29 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
         )}
 
         {/* Dynamic Profile Info */}
-        <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-          <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
-            {content.title}
-          </h1>
+        {(
+          <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
+            <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
+              {content.title}
+            </h1>
 
-          <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
-            {content.subtitle}
-          </p>
+            <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
+              {content.subtitle}
+            </p>
 
-          <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
-            <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
-            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
+            <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+              <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
+              <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
+              <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
+            </div>
+
+            <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
+              {content.description}
+            </p>
           </div>
-
-          <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
-            {content.description}
-          </p>
+        )}
         </div>
-      </div>
+      )}
     </div>
   )
 }
