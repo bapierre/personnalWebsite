@@ -14,7 +14,7 @@ import { useHoverState } from '@/hooks/useHoverState'
 import { useTapToSelectHover } from '@/hooks/useScrollBasedHover'
 
 export default function Home() {
-  const { currentHover, handleMouseEnter, handleMouseLeave } = useHoverState()
+  const { currentHover, lockedHover, handleMouseEnter, handleMouseLeave, dismissLocked } = useHoverState()
   const { currentTapHover, selectCard, clearSelection } = useTapToSelectHover()
 
   // Use scroll-based hover on mobile, regular hover on desktop
@@ -121,7 +121,7 @@ export default function Home() {
 
         {/* D3-M7 Merged: Hero Section (10x5) */}
         <div className="col-span-10 row-span-5">
-          <DynamicHeroCard currentHover={currentHover} />
+          <DynamicHeroCard currentHover={currentHover} lockedHover={lockedHover} onDismiss={dismissLocked} />
         </div>
 
         {/* N3-P3 are part of the placeholder block above */}
@@ -284,7 +284,7 @@ export default function Home() {
 
         {/* Hero Section - C3 to F4 (4 wide × 2 tall) */}
         <div className="col-span-4 row-span-2">
-          <DynamicHeroCard currentHover={effectiveHover} />
+          <DynamicHeroCard currentHover={effectiveHover} lockedHover={lockedHover} onDismiss={dismissLocked} />
         </div>
 
         {/* Instagram Social Card - G3 to H3 (2 wide × 1 tall) - MOVED HERE */}
@@ -348,7 +348,7 @@ export default function Home() {
       <div className="relative z-10 md:hidden" style={{ WebkitOverflowScrolling: 'touch' }}>
         {/* Sticky DynamicHero - Always on top */}
         <div className="sticky top-0 z-20 h-80 bg-transparent p-4">
-          <DynamicHeroCard currentHover={effectiveHover} />
+          <DynamicHeroCard currentHover={effectiveHover} lockedHover={lockedHover} onDismiss={dismissLocked} />
         </div>
 
         {/* Sticky Info/Clear Zone */}

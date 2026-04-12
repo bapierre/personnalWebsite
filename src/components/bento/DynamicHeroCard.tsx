@@ -1,12 +1,15 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { HoverTarget } from '@/hooks/useHoverState'
 
 interface DynamicHeroCardProps {
   currentHover: HoverTarget
+  lockedHover: HoverTarget
+  onDismiss: () => void
 }
 
-export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) {
+export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }: DynamicHeroCardProps) {
   // Default hero content (when no hover)
   const defaultContent = {
     title: "Hey I'm Baptiste Pierre aka Vanpelt",
@@ -39,7 +42,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     backgroundColor: "from-blue-500/70 to-blue-600/80"
   }
 
-  // ContextBoard Studio-specific content
+  // ContextBoard Studio-specific content (card is bg-white)
   const contextboardContent = {
     title: "ContextBoard Studio - Free online storyboard maker",
     subtitle: "For YouTubers, filmmakers, and video creators",
@@ -47,10 +50,10 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Live",
     description: "ContextBoard Studio is a web-based storyboard and script editor that lets creators compose panels using a 3D scene builder, drag-and-drop assets, and AI-powered shot suggestions. Export print-ready PDFs. Free plan available, Pro from $9/month.",
     backgroundImage: undefined,
-    backgroundColor: "from-slate-700/80 to-gray-900/90"
+    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
   }
 
-  // MarketiStats-specific content
+  // MarketiStats-specific content (card is bg-white)
   const marketistatsContent = {
     title: "MarketiStats - Handle All Your Marketing In One Place",
     subtitle: "All-in-one analytics dashboard for SaaS founders",
@@ -58,7 +61,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Live",
     description: "MarketiStats aggregates data from social media, SEO audits, outreach campaigns, affiliate links, and paid ads into a single unified dashboard with AI-powered insights — so you stop switching between 10 tools and start making better decisions.",
     backgroundImage: undefined,
-    backgroundColor: "from-violet-500/70 to-purple-600/80"
+    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
   }
 
   // TravelMaxing-specific content
@@ -72,7 +75,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     backgroundColor: "from-orange-500/70 to-orange-600/80"
   }
 
-  // Coming soon-specific content
+  // MRR content
   const MRRContent = {
     title: "Currently employed and looking to grow other income streams",
     subtitle: "The beginning of a freedom driven tale",
@@ -80,10 +83,10 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Currently building",
     description: "As a starter entrepreneur my sole source of income is my current salary and my investments which I won't count. I'm currently looking to grow other income streams to quit my 9-5 once and for all !",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-emerald-500/80 to-green-400/85 backdrop-blur-lg"
+    backgroundColor: "from-emerald-500/80 to-green-400/85"
   }
 
-  // Coming soon-specific content
+  // Travel content
   const travelContent = {
     title: "Let's meetup !",
     subtitle: "I'd love to meet other builders and film content for our socials !",
@@ -91,11 +94,11 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Always available",
     description: "I've set the goal for myself to meet as many entrepreneurs as possible during my escape to Asia so if you're around let's meet ! And if you're cool with it let's make it into videos for our social medias !",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-purple-500/75 to-indigo-500/80 backdrop-blur-lg",
+    backgroundColor: "from-purple-500/75 to-indigo-500/80",
     embedUrl: "https://travelmaxing.app/embed/6955146d4d65a440b891c00a?key=fde1eb19-6ec3-40ac-a3ec-c1d3fd7e1c94"
   }
 
-  // Coming soon-specific content
+  // Mail content
   const mailContent = {
     title: "Have a project in mind ? Mail me !",
     subtitle: "With the Refinedware team we'd love to make you an offer !",
@@ -103,10 +106,10 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Currently accepting projects",
     description: "With our team at Refinedware we turn projects into code for a living ! With our team of senior IT freelancers we transform your ideas into reality. Send me an email if you want to know more about our service !",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-blue-500/75 to-indigo-500/80 backdrop-blur-lg"
+    backgroundColor: "from-blue-500/75 to-indigo-500/80"
   }
 
-  // Social media content
+  // Social media content — matched to actual card colors
   const xContent = {
     title: "Follow me on X (Twitter) for startup updates",
     subtitle: "Daily insights on building in public",
@@ -114,7 +117,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Active daily",
     description: "I share my entrepreneurial journey, startup tips, and behind-the-scenes content as I build my way to freedom. Join the conversation and connect with other builders!",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-sky-500/75 to-blue-600/80 backdrop-blur-lg"
+    backgroundColor: "from-slate-800/75 to-slate-900/85"
   }
 
   const instagramContent = {
@@ -124,7 +127,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Regular updates",
     description: "Follow along for visual content, travel stories, and glimpses into the life of a digital nomad entrepreneur. See the journey unfold in pictures and videos!",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-pink-500/75 to-purple-600/80 backdrop-blur-lg"
+    backgroundColor: "from-pink-500/75 to-pink-600/85"
   }
 
   const youtubeContent = {
@@ -134,7 +137,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Weekly uploads",
     description: "In-depth videos about building startups, lessons learned, failures and successes. Watch me build my way to freedom, one project at a time. Subscribe for weekly content!",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-red-500/75 to-pink-600/80 backdrop-blur-lg"
+    backgroundColor: "from-red-600/75 to-red-700/85"
   }
 
   const linkedinContent = {
@@ -144,7 +147,7 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Active professionally",
     description: "Connect with me for professional networking, industry insights, and career updates. I share thoughts on software engineering, entrepreneurship, and the future of remote work.",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-blue-600/75 to-indigo-700/80 backdrop-blur-lg"
+    backgroundColor: "from-blue-600/75 to-blue-700/85"
   }
 
   const githubContent = {
@@ -154,8 +157,21 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
     status: "Contributing regularly",
     description: "Check out my code repositories, open source contributions, and development projects. From web applications to useful tools - see what I'm building and how.",
     backgroundImage: undefined,
-    backgroundColor: "bg-gradient-to-br from-gray-700/75 to-gray-900/80 backdrop-blur-lg"
+    backgroundColor: "from-gray-800/75 to-gray-900/85"
   }
+
+  // Track content changes for entrance animation
+  const [animating, setAnimating] = useState(false)
+  const prevHover = useRef<HoverTarget>(null)
+
+  useEffect(() => {
+    if (prevHover.current !== currentHover) {
+      setAnimating(true)
+      const timeout = setTimeout(() => setAnimating(false), 400)
+      prevHover.current = currentHover
+      return () => clearTimeout(timeout)
+    }
+  }, [currentHover])
 
   // Embed URL for travel hover
   const embedUrl = currentHover === 'travel' ? travelContent.embedUrl : undefined
@@ -192,14 +208,16 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
       return defaultContent;
   }
   })();
-   
 
   // Determine if picture should be visible
   const showPicture = currentHover === null
 
+  // Whether contextboard or marketistats are active (they use light backgrounds like default)
+  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'marketistats'
+
   return (
     <div
-      className={`h-full bg-gradient-to-br ${content.backgroundColor} backdrop-blur-lg border border-white/50 rounded-3xl p-2 sm:p-4 flex items-center gap-3 sm:gap-6 text-gray-900 shadow-2xl hover:shadow-white/20 hover:border-white/60 transition-all duration-1000 ease-in-out overflow-hidden relative group`}
+      className={`h-full bg-gradient-to-br ${content.backgroundColor} backdrop-blur-lg border border-white/50 rounded-3xl ${embedUrl ? 'p-0' : 'p-2 sm:p-4'} flex items-center gap-3 sm:gap-6 text-gray-900 shadow-2xl hover:shadow-white/20 hover:border-white/60 transition-all duration-1000 ease-in-out overflow-hidden relative group`}
       style={{
         backgroundImage: content.backgroundImage,
         backgroundSize: 'cover',
@@ -216,19 +234,48 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
       {/* Inner glass reflection */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-30 rounded-3xl pointer-events-none group-hover:opacity-40 transition-opacity duration-700 ease-in-out"></div>
 
+      {/* Content entrance animation */}
+      <style>{`
+        @keyframes heroFadeSlideIn {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroDismissIn {
+          from { opacity: 0; transform: scale(0.8); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        .hero-animate { animation: heroFadeSlideIn 400ms ease-out both; }
+        .hero-animate > *:nth-child(1) { animation: heroFadeSlideIn 400ms ease-out both; animation-delay: 0ms; }
+        .hero-animate > *:nth-child(2) { animation: heroFadeSlideIn 400ms ease-out both; animation-delay: 60ms; }
+        .hero-animate > *:nth-child(3) { animation: heroFadeSlideIn 400ms ease-out both; animation-delay: 120ms; }
+        .hero-animate > *:nth-child(4) { animation: heroFadeSlideIn 400ms ease-out both; animation-delay: 180ms; }
+        .hero-dismiss-animate { animation: heroDismissIn 250ms ease-out both; }
+      `}</style>
+
+      {/* Dismiss button — shown when there's a locked hover */}
+      {lockedHover && (
+        <button
+          onClick={onDismiss}
+          className="absolute top-3 right-3 z-30 w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 text-white/80 hover:text-white backdrop-blur-sm transition-all duration-200 cursor-pointer hero-dismiss-animate"
+          aria-label="Dismiss"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      )}
+
       {/* Mobile Layout */}
       {embedUrl ? (
-        <div className="relative z-10 w-full h-full md:hidden">
-          <iframe
-            src={embedUrl}
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            style={{ borderRadius: '12px', border: 'none' }}
-          />
-        </div>
+        <iframe
+          className="absolute inset-0 z-10 w-full h-full md:hidden"
+          src={embedUrl}
+          frameBorder="0"
+          style={{ borderRadius: '24px', border: 'none' }}
+        />
       ) : (
-        <div className="relative z-10 w-full md:hidden">
+        <div key={`mobile-${currentHover ?? 'default'}`} className="relative z-10 w-full md:hidden">
           {/* Top section: Image + Title/Subtitle */}
           <div className={`flex items-start gap-3 mb-3 transition-all duration-500 ${showPicture ? '' : 'justify-center'}`}>
             {showPicture && (
@@ -246,45 +293,42 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
             )}
 
             {/* Title and subtitle container */}
-            <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-              <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
+            <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
+              <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
                 {content.title}
               </h1>
 
-              <p className={`text-sm mb-2 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
+              <p className={`text-sm mb-2 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
                 {content.subtitle}
               </p>
 
               <div className={`flex items-center gap-2 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-                <span className={`text-xs transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
-                <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
-                <span className={`text-xs font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
+                <span className={`text-xs transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
+                <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
+                <span className={`text-xs font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
               </div>
             </div>
           </div>
 
           {/* Bottom section: Full-width description */}
-          <div className={`transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-            <p className={`text-xs leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
+          <div className={`hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`} style={{ animationDelay: '120ms' }}>
+            <p className={`text-xs leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
               {content.description}
             </p>
           </div>
         </div>
       )}
 
-      {/* Desktop/Tablet Layout: Side-by-side */}
+      {/* Desktop/Tablet Layout */}
       {embedUrl ? (
-        <div className="relative z-10 hidden md:flex items-center w-full h-full">
-          <iframe
-            src={embedUrl}
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            style={{ borderRadius: '12px', border: 'none' }}
-          />
-        </div>
+        <iframe
+          className="absolute inset-0 z-10 w-full h-full hidden md:block"
+          src={embedUrl}
+          frameBorder="0"
+          style={{ borderRadius: '24px', border: 'none' }}
+        />
       ) : (
-        <div className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
+        <div key={`desktop-${currentHover ?? 'default'}`} className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
         {/* Profile Picture - conditionally rendered */}
         {showPicture && (
           <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
@@ -300,27 +344,25 @@ export default function DynamicHeroCard({ currentHover }: DynamicHeroCardProps) 
         )}
 
         {/* Dynamic Profile Info */}
-        {(
-          <div className={`flex-1 transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${currentHover ? 'text-white' : 'text-gray-900'}`}>
-            <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${currentHover ? 'text-white' : 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent'}`}>
-              {content.title}
-            </h1>
+        <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
+          <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
+            {content.title}
+          </h1>
 
-            <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${currentHover ? 'text-white/90' : 'text-gray-700'}`}>
-              {content.subtitle}
-            </p>
+          <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
+            {content.subtitle}
+          </p>
 
-            <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-              <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.location}</span>
-              <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${currentHover ? 'bg-white/60' : 'bg-gray-400'}`}></span>
-              <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-500'}`}>{content.status}</span>
-            </div>
-
-            <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${currentHover ? 'text-white/80' : 'text-gray-600'}`}>
-              {content.description}
-            </p>
+          <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
+            <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
+            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
           </div>
-        )}
+
+          <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
+            {content.description}
+          </p>
+        </div>
         </div>
       )}
     </div>

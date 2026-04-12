@@ -6,18 +6,29 @@ export type HoverTarget = 'curify' | 'refinedware' | 'nomadmaxing' | 'marketista
 
 export function useHoverState() {
   const [currentHover, setCurrentHover] = useState<HoverTarget>(null)
+  const [lockedHover, setLockedHover] = useState<HoverTarget>(null)
 
   const handleMouseEnter = (target: HoverTarget) => {
     setCurrentHover(target)
+    setLockedHover(target)
   }
 
   const handleMouseLeave = () => {
     setCurrentHover(null)
   }
 
+  const dismissLocked = () => {
+    setLockedHover(null)
+  }
+
+  // The active hover takes priority, otherwise fall back to the locked/cached value
+  const activeHover = currentHover ?? lockedHover
+
   return {
-    currentHover,
+    currentHover: activeHover,
+    lockedHover,
     handleMouseEnter,
-    handleMouseLeave
+    handleMouseLeave,
+    dismissLocked
   }
 }
