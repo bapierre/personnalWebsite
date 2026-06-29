@@ -36,7 +36,7 @@ export default function TravelCard({ link, onMouseEnter, onMouseLeave }: TravelC
             <span className="opacity-90 text-right">21st Jun → 21st Aug</span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="font-medium">Ha Noi</span>
+            <span className="font-medium">Sa Pa</span>
             <span className="opacity-90 text-right">22nd Aug → 4th Sep</span>
           </div>
           <div className="flex justify-between items-center">

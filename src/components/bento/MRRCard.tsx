@@ -20,7 +20,7 @@ export default function MRRCard({onMouseEnter, onMouseLeave}:MRRCardProps) {
         <div className="space-y-2 sm:space-y-4 text-xs sm:text-sm">
           <div className="flex justify-between items-center">
             <span className="font-medium">Job:</span>
-            <span className="font-bold text-sm sm:text-lg">€3,600</span>
+            <span className="font-bold text-sm sm:text-lg">€0</span>
           </div>
 
           <div className="w-full h-px bg-white/30"></div>
@@ -34,7 +34,7 @@ export default function MRRCard({onMouseEnter, onMouseLeave}:MRRCardProps) {
 
           <div className="flex justify-between items-center pt-1 sm:pt-2">
             <span className="font-bold">Total:</span>
-            <span className="font-bold text-base sm:text-xl">€3,600</span>
+            <span className="font-bold text-base sm:text-xl">€0</span>
           </div>
         </div>
       </div>
