@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd'
 export const metadata: Metadata = {
   title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
   description:
-    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and ContextBoard Studio. Available for freelance projects worldwide.',
+    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
   keywords: [
     'Vanpelt',
     'Baptiste Pierre',
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     'entrepreneur',
     'MarketiStats',
     'TravelMaxing',
-    'ContextBoard Studio',
+    'Vanpelt Studio',
+    'Vanpelt Ventures',
     'digital nomad',
     'SaaS founder',
     'freelance developer',
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     url: 'https://vanpelt.io',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and ContextBoard Studio. Available for freelance projects worldwide.',
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
     images: [{ url: 'https://vanpelt.io/assets/vanpeltVentures.png' }],
   },
   twitter: {
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     creator: '@VanpeltVentures',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and ContextBoard Studio. Available for freelance projects worldwide.',
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
     images: ['https://vanpelt.io/assets/vanpeltVentures.png'],
   },
   icons: {

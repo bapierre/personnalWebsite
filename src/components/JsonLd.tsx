@@ -15,7 +15,8 @@ export default function JsonLd() {
         'https://github.com/bapierre',
         'https://marketistats.com',
         'https://travelmaxing.app',
-        'https://contextboard.studio',
+        'https://vanpelt.studio',
+        'https://vanpeltventures.org',
       ],
     },
     {

@@ -22,14 +22,14 @@ export default function ContextBoardCard({ link, onMouseEnter, onMouseLeave }: C
       {/* Logo */}
       <img
         src="/assets/contextboard-logo.svg"
-        alt="ContextBoard Studio"
+        alt="Vanpelt Studio"
         className="relative z-10 w-24 h-24 flex-shrink-0"
       />
 
       {/* Name + tagline */}
       <div className="relative z-10">
-        <p className="text-2xl font-bold tracking-wide text-gray-900">ContextBoard Studio</p>
-        <p className="text-sm text-gray-500 mt-1">Free online storyboard maker</p>
+        <p className="text-2xl font-bold tracking-wide text-gray-900">Vanpelt Studio</p>
+        <p className="text-sm text-gray-500 mt-1">Your copilot for long-form video</p>
       </div>
     </a>
   )

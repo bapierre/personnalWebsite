@@ -42,13 +42,35 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     backgroundColor: "from-blue-500/70 to-blue-600/80"
   }
 
-  // ContextBoard Studio-specific content (card is bg-white)
+  // Vanpelt Studio-specific content (card is bg-white)
   const contextboardContent = {
-    title: "ContextBoard Studio - Free online storyboard maker",
-    subtitle: "For YouTubers, filmmakers, and video creators",
+    title: "Vanpelt Studio - Your copilot for long-form video",
+    subtitle: "For solo YouTube creators",
     location: "🌍 Worldwide",
     status: "Live",
-    description: "ContextBoard Studio is a web-based storyboard and script editor that lets creators compose panels using a 3D scene builder, drag-and-drop assets, and AI-powered shot suggestions. Export print-ready PDFs. Free plan available, Pro from $9/month.",
+    description: "Vanpelt Studio is a local-first desktop copilot that carries a solo creator's long-form video from rough idea to final cut — holding both the intended story and the footage you actually captured, so you know you have the video before you open the editor.",
+    backgroundImage: undefined,
+    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
+  }
+
+  // Travelmaxing-specific content (card is bg-white)
+  const travelmaxingContent = {
+    title: "Travelmaxing - Free travel agency for DIY budget travelers",
+    subtitle: "Plan your own trip, skip the agency fees",
+    location: "🌍 Worldwide",
+    status: "Live",
+    description: "Travelmaxing helps DIY budget travelers plan multi-destination trips themselves — free — instead of paying a travel agency markup.",
+    backgroundImage: undefined,
+    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
+  }
+
+  // Vanpelt Ventures-specific content (card is bg-white)
+  const vanpeltventuresContent = {
+    title: "Vanpelt Ventures - Software & video agency",
+    subtitle: "Building software and video for other founders",
+    location: "🌍 Worldwide",
+    status: "Live",
+    description: "Vanpelt Ventures is a software & video agency — the umbrella under which I take on client software and video work alongside my own products.",
     backgroundImage: undefined,
     backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
   }
@@ -184,6 +206,10 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
       return refinedwareContent;
     case 'contextboard':
       return contextboardContent;
+    case 'travelmaxing':
+      return travelmaxingContent;
+    case 'vanpeltventures':
+      return vanpeltventuresContent;
     case 'marketistats':
       return marketistatsContent;
     case 'nomadmaxing':
@@ -212,8 +238,8 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
   // Determine if picture should be visible
   const showPicture = currentHover === null
 
-  // Whether contextboard or marketistats are active (they use light backgrounds like default)
-  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'marketistats'
+  // Whether contextboard, marketistats, travelmaxing or vanpeltventures are active (they use light backgrounds like default)
+  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'marketistats' || currentHover === 'travelmaxing' || currentHover === 'vanpeltventures'
 
   return (
     <div
