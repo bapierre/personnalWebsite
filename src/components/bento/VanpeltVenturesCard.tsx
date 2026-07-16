@@ -11,7 +11,7 @@ export default function VanpeltVenturesCard({ link, onMouseEnter, onMouseLeave }
     <a
       href={link}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className="h-full bg-white backdrop-blur-lg border border-white/60 rounded-3xl flex flex-row items-center text-gray-900 transition-all duration-500 hover:scale-[1.02] hover:shadow-black/20 hover:border-white/70 group cursor-pointer shadow-2xl shadow-black/20 overflow-hidden relative px-6 gap-5"
