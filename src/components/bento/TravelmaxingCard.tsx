@@ -23,13 +23,13 @@ export default function TravelmaxingCard({ link, onMouseEnter, onMouseLeave }: T
       <img
         src="/assets/travelmaxxing.png"
         alt="Travelmaxing"
-        className="relative z-10 w-24 h-24 flex-shrink-0 object-cover rounded-2xl"
+        className="relative z-10 w-12 h-12 flex-shrink-0 object-cover rounded-xl"
       />
 
       {/* Name + tagline */}
       <div className="relative z-10">
-        <p className="text-2xl font-bold tracking-wide text-gray-900">Travelmaxing</p>
-        <p className="text-sm text-gray-500 mt-1">Free travel agency for DIY budget travelers</p>
+        <p className="text-xl font-bold tracking-wide text-gray-900">Travelmaxing</p>
+        <p className="text-sm text-gray-500 mt-0.5">Free travel agency for DIY budget travelers</p>
       </div>
     </a>
   )

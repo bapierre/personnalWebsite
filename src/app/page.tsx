@@ -6,11 +6,9 @@ import DynamicHeroCard from '@/components/bento/DynamicHeroCard'
 import MailCard from '@/components/bento/MailCard'
 import TravelCard from '@/components/bento/TravelCard'
 import MRRCard from '@/components/bento/MRRCard'
-import CurifyCard from '@/components/bento/CurifyCard'
 import ContextBoardCard from '@/components/bento/ContextBoardCard'
 import NomadMaxingCard from '@/components/bento/NomadMaxingCard'
 import MarketiStatsCard from '@/components/bento/MarketiStatsCard'
-import TravelmaxingCard from '@/components/bento/TravelmaxingCard'
 import VanpeltVenturesCard from '@/components/bento/VanpeltVenturesCard'
 import { useHoverState } from '@/hooks/useHoverState'
 import { useTapToSelectHover } from '@/hooks/useScrollBasedHover'
@@ -57,7 +55,7 @@ export default function Home() {
         className="relative z-10 h-screen hidden lg:grid gap-2 p-4"
         style={{
           gridTemplateColumns: 'repeat(16, 1fr)',
-          gridTemplateRows: 'repeat(10, 1fr)'
+          gridTemplateRows: 'repeat(9, 1fr)'
         }}
       >
         {/* A1-B2 Merged: X Account (2x2) */}
@@ -185,11 +183,11 @@ export default function Home() {
           />
         </div>
 
-        {/* G8-K9 Merged: Curify (5x2) */}
+        {/* G8-K9 Merged: Vanpelt Ventures (5x2) */}
         <div className="col-span-5 row-span-2">
-          <CurifyCard
-            link="https://curify.app"
-            onMouseEnter={() => handleMouseEnter('curify')}
+          <VanpeltVenturesCard
+            link="https://vanpeltventures.org"
+            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
             onMouseLeave={() => handleMouseLeave()}
           />
         </div>
@@ -205,26 +203,12 @@ export default function Home() {
         </div>
         {/* N8-P8 are part of the placeholder block above */}
 
-        {/* Row 9 - (A9-D9 part of Refinedware, E9-F9 part of GitHub, G9-K9 part of Curify, L9-M9 part of LinkedIn, N9-P9 part of placeholder) */}
+        {/* Row 9 - (A9-D9 part of Refinedware, E9-F9 part of GitHub, G9-K9 part of Vanpelt Ventures, L9-M9 part of LinkedIn, N9-P9 part of placeholder) */}
         {/* A9-D9 are part of the Refinedware block above */}
         {/* E9-F9 are part of the GitHub block above */}
-        {/* G9-K9 are part of the Curify block above */}
+        {/* G9-K9 are part of the Vanpelt Ventures block above */}
         {/* L9-M9 are part of the LinkedIn block above */}
         {/* N9-P9 are part of the placeholder block above */}
-
-        {/* Row 10 - Travelmaxing (8x1) + Vanpelt Ventures (8x1) */}
-        <div className="col-span-8 row-span-1">
-          <TravelmaxingCard
-            link="https://travelmaxing.app"
-            onMouseEnter={() => handleMouseEnter('travelmaxing')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
-        <div className="col-span-8 row-span-1">
-          <VanpeltVenturesCard
-            link="https://vanpeltventures.org"
-            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
 
       </div>
 
@@ -233,7 +217,7 @@ export default function Home() {
         className="relative z-10 min-h-screen hidden md:grid lg:hidden gap-2 p-4 pb-8"
         style={{
           gridTemplateColumns: 'repeat(8, 1fr)',
-          gridTemplateRows: 'repeat(7, 140px)'
+          gridTemplateRows: 'repeat(6, 140px)'
         }}
       >
         {/* Grid squares - you can specify coordinates for each component */}
@@ -250,11 +234,11 @@ export default function Home() {
           />
         </div>
 
-        {/* Curify Card - C1 to F1 (4 wide × 1 tall) */}
+        {/* Vanpelt Ventures Card - C1 to F1 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
-          <CurifyCard
-            link="https://curify.be"
-            onMouseEnter={() => handleMouseEnter('curify')}
+          <VanpeltVenturesCard
+            link="https://vanpeltventures.org"
+            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
             onMouseLeave={() => handleMouseLeave()}
           />
         </div>
@@ -271,7 +255,7 @@ export default function Home() {
         {/* NomadMaxing Card - A2 to D2 (4 wide × 1 tall) */}
         <div className="col-span-4 row-span-1">
           <NomadMaxingCard
-            link="https://travelmaxxing.app"
+            link="https://travelmaxing.app"
             onMouseEnter={() => handleMouseEnter('nomadmaxing')}
             onMouseLeave={() => handleMouseLeave()}/>
         </div>
@@ -358,22 +342,6 @@ export default function Home() {
           />
         </div>
         {/* G6-H6 occupied by Travel card above */}
-
-        {/* Row 7 - Travelmaxing Card - A7 to D7 (4 wide × 1 tall) */}
-        <div className="col-span-4 row-span-1">
-          <TravelmaxingCard
-            link="https://travelmaxing.app"
-            onMouseEnter={() => handleMouseEnter('travelmaxing')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
-
-        {/* Vanpelt Ventures Card - E7 to H7 (4 wide × 1 tall) */}
-        <div className="col-span-4 row-span-1">
-          <VanpeltVenturesCard
-            link="https://vanpeltventures.org"
-            onMouseEnter={() => handleMouseEnter('vanpeltventures')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
       </div>
 
       {/* Mobile Layout (< 768px) */}
@@ -391,11 +359,9 @@ export default function Home() {
               // Define which cards have visitable URLs
               const urls = {
                 'mail': 'mailto:baptiste@refinedware.com?subject=IT%20Project%20Inquiry&body=Hi%20Baptiste%2C%0A%0AI%20have%20an%20IT%20project%20and%20would%20like%20to%20discuss%20working%20with%20you.%0A%0A',
-                'curify': 'https://curify.be',
                 'contextboard': 'https://vanpelt.studio',
                 'marketistats': 'https://marketistats.com',
-                'nomadmaxing': 'https://travelmaxxing.app',
-                'travelmaxing': 'https://travelmaxing.app',
+                'nomadmaxing': 'https://travelmaxing.app',
                 'vanpeltventures': 'https://vanpeltventures.org',
                 'travel': 'https://x.com/VanpeltVentures',
                 'x': 'https://x.com/VanpeltVentures',
@@ -511,7 +477,7 @@ export default function Home() {
               selectCard('nomadmaxing')
             }}
           >
-            <NomadMaxingCard link="https://travelmaxxing.app" />
+            <NomadMaxingCard link="https://travelmaxing.app" />
           </div>
 
           <div
@@ -534,28 +500,6 @@ export default function Home() {
             }}
           >
             <ContextBoardCard link="https://vanpelt.studio" />
-          </div>
-
-          <div
-            className="h-32 cursor-pointer"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              selectCard('curify')
-            }}
-          >
-            <CurifyCard link="https://curify.app" />
-          </div>
-
-          <div
-            className="h-32 cursor-pointer"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              selectCard('travelmaxing')
-            }}
-          >
-            <TravelmaxingCard link="https://travelmaxing.app" />
           </div>
 
           <div
