@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import './globals.css'
 import JsonLd from '@/components/JsonLd'
 
@@ -57,6 +58,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Script
+          id="mst-queue"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.mst=window.mst||function(){(window.mst.q=window.mst.q||[]).push(arguments)};',
+          }}
+        />
+        <Script src="https://marketistats.com/api/t/mst.js?p=3" strategy="afterInteractive" />
         <JsonLd />
         {children}
       </body>
