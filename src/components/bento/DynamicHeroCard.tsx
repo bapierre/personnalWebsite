@@ -75,17 +75,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
   }
 
-  // MarketiStats-specific content (card is bg-white)
-  const marketistatsContent = {
-    title: "MarketiStats - Handle All Your Marketing In One Place",
-    subtitle: "All-in-one analytics dashboard for SaaS founders",
-    location: "🌍 Worldwide",
-    status: "Live",
-    description: "MarketiStats aggregates data from social media, SEO audits, outreach campaigns, affiliate links, and paid ads into a single unified dashboard with AI-powered insights — so you stop switching between 10 tools and start making better decisions.",
-    backgroundImage: undefined,
-    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
-  }
-
   // TravelMaxing-specific content
   const nomadMaxingContent = {
     title: "TravelMaxing - Plan smarter multi-destination trips",
@@ -210,8 +199,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
       return travelmaxingContent;
     case 'vanpeltventures':
       return vanpeltventuresContent;
-    case 'marketistats':
-      return marketistatsContent;
     case 'nomadmaxing':
       return nomadMaxingContent;
     case 'mrr':
@@ -238,8 +225,8 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
   // Determine if picture should be visible
   const showPicture = currentHover === null
 
-  // Whether contextboard, marketistats, travelmaxing or vanpeltventures are active (they use light backgrounds like default)
-  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'marketistats' || currentHover === 'travelmaxing' || currentHover === 'vanpeltventures'
+  // Whether contextboard, travelmaxing or vanpeltventures are active (they use light backgrounds like default)
+  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'travelmaxing' || currentHover === 'vanpeltventures'
 
   return (
     <div

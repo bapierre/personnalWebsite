@@ -6,7 +6,6 @@ Baptiste Pierre, known online as Vanpelt, is a Belgian software engineer with 5+
 
 ## Projects
 
-- [MarketiStats](https://marketistats.com) — All-in-one marketing analytics dashboard for SaaS founders. Aggregates data from social media, SEO audits, outreach campaigns, affiliate links, and paid ads into a single dashboard with AI-powered insights. Free plan available; Pro from €19/month.
 - [TravelMaxing](https://travelmaxing.app) — Multi-destination trip planning platform for digital nomads and long-term travelers. Features an interactive 3D globe, cost-of-living data for 330+ cities, visa requirements checker, and a live nomad community. Free tier available; premium from €5/month.
 - [Vanpelt Studio](https://vanpelt.studio) — Your copilot for long-form video. A local-first desktop copilot that carries a solo YouTube creator's video from rough idea to final cut, holding both the intended story and the ingested footage so you know you have the video before you open the editor.
 - [Curify](https://curify.be) — IT recruitment platform built by freelancers for freelancers in Belgium. Zero agency fees, full paycheck.

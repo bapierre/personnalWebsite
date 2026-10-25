@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd'
 export const metadata: Metadata = {
   title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
   description:
-    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
+    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
   keywords: [
     'Vanpelt',
     'Baptiste Pierre',
@@ -14,7 +14,6 @@ export const metadata: Metadata = {
     'software engineer Belgium',
     'indie hacker',
     'entrepreneur',
-    'MarketiStats',
     'TravelMaxing',
     'Vanpelt Studio',
     'Vanpelt Ventures',
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
     url: 'https://vanpelt.io',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
     images: [{ url: 'https://vanpelt.io/assets/vanpeltVentures.png' }],
   },
   twitter: {
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     creator: '@VanpeltVentures',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building MarketiStats, TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
     images: ['https://vanpelt.io/assets/vanpeltVentures.png'],
   },
   icons: {
@@ -66,7 +65,6 @@ export default function RootLayout({
               'window.mst=window.mst||function(){(window.mst.q=window.mst.q||[]).push(arguments)};',
           }}
         />
-        <Script src="https://marketistats.com/api/t/mst.js?p=3" strategy="afterInteractive" />
         <JsonLd />
         {children}
       </body>

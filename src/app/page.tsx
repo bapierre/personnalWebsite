@@ -8,7 +8,6 @@ import TravelCard from '@/components/bento/TravelCard'
 import MRRCard from '@/components/bento/MRRCard'
 import ContextBoardCard from '@/components/bento/ContextBoardCard'
 import NomadMaxingCard from '@/components/bento/NomadMaxingCard'
-import MarketiStatsCard from '@/components/bento/MarketiStatsCard'
 import VanpeltVenturesCard from '@/components/bento/VanpeltVenturesCard'
 import { useHoverState } from '@/hooks/useHoverState'
 import { useTapToSelectHover } from '@/hooks/useScrollBasedHover'
@@ -88,11 +87,11 @@ export default function Home() {
           />
         </div>
 
-        {/* I1-M2 Merged: MarketiStats (5x2) */}
+        {/* I1-M2 Merged: Vanpelt Studio (5x2) */}
         <div className="col-span-5 row-span-2">
-          <MarketiStatsCard
-            link="https://marketistats.com"
-            onMouseEnter={() => handleMouseEnter('marketistats')}
+          <ContextBoardCard
+            link="https://vanpelt.studio"
+            onMouseEnter={() => handleMouseEnter('contextboard')}
             onMouseLeave={() => handleMouseLeave()} />
         </div>
 
@@ -165,16 +164,8 @@ export default function Home() {
         {/* N7-P7 are part of the placeholder block above */}
 
         {/* Row 8 */}
-        {/* A8-D9 Merged: Vanpelt Studio (4x2) */}
-        <div className="col-span-4 row-span-2">
-          <ContextBoardCard
-            link="https://vanpelt.studio"
-            onMouseEnter={() => handleMouseEnter('contextboard')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
-
-        {/* E8-F9 Merged: GitHub (2x2) */}
-        <div className="col-span-2 row-span-2">
+        {/* A8-C9 Merged: GitHub (3x2) */}
+        <div className="col-span-3 row-span-2">
           <SocialCard
             platform="github"
             link="https://github.com/bapierre"
@@ -183,8 +174,8 @@ export default function Home() {
           />
         </div>
 
-        {/* G8-K9 Merged: Vanpelt Ventures (5x2) */}
-        <div className="col-span-5 row-span-2">
+        {/* D8-J9 Merged: Vanpelt Ventures (7x2) */}
+        <div className="col-span-7 row-span-2">
           <VanpeltVenturesCard
             link="https://vanpeltventures.org"
             onMouseEnter={() => handleMouseEnter('vanpeltventures')}
@@ -192,8 +183,8 @@ export default function Home() {
           />
         </div>
 
-        {/* L8-M9 Merged: LinkedIn (2x2) */}
-        <div className="col-span-2 row-span-2">
+        {/* K8-M9 Merged: LinkedIn (3x2) */}
+        <div className="col-span-3 row-span-2">
           <SocialCard
             platform="linkedin"
             link="https://www.linkedin.com/in/baptiste-pierre-professional-it/"
@@ -203,11 +194,10 @@ export default function Home() {
         </div>
         {/* N8-P8 are part of the placeholder block above */}
 
-        {/* Row 9 - (A9-D9 part of Refinedware, E9-F9 part of GitHub, G9-K9 part of Vanpelt Ventures, L9-M9 part of LinkedIn, N9-P9 part of placeholder) */}
-        {/* A9-D9 are part of the Refinedware block above */}
-        {/* E9-F9 are part of the GitHub block above */}
-        {/* G9-K9 are part of the Vanpelt Ventures block above */}
-        {/* L9-M9 are part of the LinkedIn block above */}
+        {/* Row 9 - (A9-C9 part of GitHub, D9-J9 part of Vanpelt Ventures, K9-M9 part of LinkedIn, N9-P9 part of placeholder) */}
+        {/* A9-C9 are part of the GitHub block above */}
+        {/* D9-J9 are part of the Vanpelt Ventures block above */}
+        {/* K9-M9 are part of the LinkedIn block above */}
         {/* N9-P9 are part of the placeholder block above */}
 
       </div>
@@ -314,8 +304,8 @@ export default function Home() {
         {/* Row 5 - MRR card continues, Travel card continues */}
         {/* A5-B5 occupied by MRR card above */}
 
-        {/* ContextBoard Card - C5 to F5 (4 wide × 1 tall) */}
-        <div className="col-span-4 row-span-1">
+        {/* ContextBoard Card - C5 to F6 (4 wide × 2 tall) */}
+        <div className="col-span-4 row-span-2">
           <ContextBoardCard
             link="https://vanpelt.studio"
             onMouseEnter={() => handleMouseEnter('contextboard')}
@@ -323,16 +313,8 @@ export default function Home() {
         </div>
         {/* G5-H5 occupied by Travel card above */}
 
-        {/* Row 6 - Travel card continues, so only A6-F6 available */}
-        {/* MarketiStats Card - A6 to D6 (4 wide × 1 tall) */}
-        <div className="col-span-4 row-span-1">
-          <MarketiStatsCard
-            link="https://marketistats.com"
-            onMouseEnter={() => handleMouseEnter('marketistats')}
-            onMouseLeave={() => handleMouseLeave()} />
-        </div>
-
-        {/* GitHub Social Card - E6 to F6 (2 wide × 1 tall) */}
+        {/* Row 6 - ContextBoard and Travel cards continue, so only A6-B6 available */}
+        {/* GitHub Social Card - A6 to B6 (2 wide × 1 tall) */}
         <div className="col-span-2 row-span-1">
           <SocialCard
             platform="github"
@@ -360,7 +342,6 @@ export default function Home() {
               const urls = {
                 'mail': 'mailto:baptiste@refinedware.com?subject=IT%20Project%20Inquiry&body=Hi%20Baptiste%2C%0A%0AI%20have%20an%20IT%20project%20and%20would%20like%20to%20discuss%20working%20with%20you.%0A%0A',
                 'contextboard': 'https://vanpelt.studio',
-                'marketistats': 'https://marketistats.com',
                 'nomadmaxing': 'https://travelmaxing.app',
                 'vanpeltventures': 'https://vanpeltventures.org',
                 'travel': 'https://x.com/VanpeltVentures',
@@ -478,17 +459,6 @@ export default function Home() {
             }}
           >
             <NomadMaxingCard link="https://travelmaxing.app" />
-          </div>
-
-          <div
-            className="h-32 cursor-pointer"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              selectCard('marketistats')
-            }}
-          >
-            <MarketiStatsCard link="https://marketistats.com" />
           </div>
 
           <div
