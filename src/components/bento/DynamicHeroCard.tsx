@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { HoverTarget } from '@/hooks/useHoverState'
 
 interface DynamicHeroCardProps {
@@ -170,19 +169,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     backgroundImage: undefined,
     backgroundColor: "from-gray-800/75 to-gray-900/85"
   }
-
-  // Track content changes for entrance animation
-  const [animating, setAnimating] = useState(false)
-  const prevHover = useRef<HoverTarget>(null)
-
-  useEffect(() => {
-    if (prevHover.current !== currentHover) {
-      setAnimating(true)
-      const timeout = setTimeout(() => setAnimating(false), 400)
-      prevHover.current = currentHover
-      return () => clearTimeout(timeout)
-    }
-  }, [currentHover])
 
   // Embed URL for travel hover
   const embedUrl = currentHover === 'travel' ? travelContent.embedUrl : undefined
