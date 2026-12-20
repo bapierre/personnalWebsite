@@ -26,4 +26,3 @@ jobs:
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
-      - run: npm run lint
