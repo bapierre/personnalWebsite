@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export type HoverTarget = 'curify' | 'refinedware' | 'nomadmaxing' | 'contextboard' | 'travelmaxing' | 'vanpeltventures' | 'social' | 'mrr' | 'travel' | 'mail' | 'x' | 'instagram' | 'youtube' | 'linkedin' | 'github' | null
+export type HoverTarget = 'curify' | 'refinedware' | 'contextboard' | 'vanpeltventures' | 'social' | 'mrr' | 'travel' | 'mail' | 'x' | 'instagram' | 'youtube' | 'linkedin' | 'github' | null
 
 export function useHoverState() {
   const [currentHover, setCurrentHover] = useState<HoverTarget>(null)
