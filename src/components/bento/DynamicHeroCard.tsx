@@ -52,17 +52,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
   }
 
-  // Travelmaxing-specific content (card is bg-white)
-  const travelmaxingContent = {
-    title: "Travelmaxing - Free travel agency for DIY budget travelers",
-    subtitle: "Plan your own trip, skip the agency fees",
-    location: "🌍 Worldwide",
-    status: "Live",
-    description: "Travelmaxing helps DIY budget travelers plan multi-destination trips themselves — free — instead of paying a travel agency markup.",
-    backgroundImage: undefined,
-    backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
-  }
-
   // Vanpelt Ventures-specific content (card is bg-white)
   const vanpeltventuresContent = {
     title: "Vanpelt Ventures - Software & video agency",
@@ -72,17 +61,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     description: "Vanpelt Ventures is a software & video agency — the umbrella under which I take on client software and video work alongside my own products.",
     backgroundImage: undefined,
     backgroundColor: "from-white/80 via-gray-50/75 to-gray-100/70"
-  }
-
-  // TravelMaxing-specific content
-  const nomadMaxingContent = {
-    title: "TravelMaxing - Plan smarter multi-destination trips",
-    subtitle: "Weather insights, visa requirements, cost-of-living data & a nomad community",
-    location: "🌍 Worldwide",
-    status: "Live",
-    description: "TravelMaxing is a web-based travel planning platform built for digital nomads and long-term travelers. Explore 195+ countries on an interactive 3D globe, compare cost of living across 330+ cities, check visa requirements by passport, and connect with other travelers on the road.",
-    backgroundImage: "url('/assets/travelmaxxing.png')",
-    backgroundColor: "from-orange-500/70 to-orange-600/80"
   }
 
   // MRR content
@@ -104,8 +82,7 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     status: "Always available",
     description: "I've set the goal for myself to meet as many entrepreneurs as possible during my escape to Asia so if you're around let's meet ! And if you're cool with it let's make it into videos for our social medias !",
     backgroundImage: undefined,
-    backgroundColor: "from-purple-500/75 to-indigo-500/80",
-    embedUrl: "https://travelmaxing.app/embed/6955146d4d65a440b891c00a?key=fde1eb19-6ec3-40ac-a3ec-c1d3fd7e1c94"
+    backgroundColor: "from-purple-500/75 to-indigo-500/80"
   }
 
   // Mail content
@@ -170,9 +147,6 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
     backgroundColor: "from-gray-800/75 to-gray-900/85"
   }
 
-  // Embed URL for travel hover
-  const embedUrl = currentHover === 'travel' ? travelContent.embedUrl : undefined
-
   // Select content based on hover state
   const content = (() => {switch(currentHover){
     case 'curify':
@@ -181,12 +155,8 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
       return refinedwareContent;
     case 'contextboard':
       return contextboardContent;
-    case 'travelmaxing':
-      return travelmaxingContent;
     case 'vanpeltventures':
       return vanpeltventuresContent;
-    case 'nomadmaxing':
-      return nomadMaxingContent;
     case 'mrr':
       return MRRContent;
     case 'mail':
@@ -211,12 +181,12 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
   // Determine if picture should be visible
   const showPicture = currentHover === null
 
-  // Whether contextboard, travelmaxing or vanpeltventures are active (they use light backgrounds like default)
-  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'travelmaxing' || currentHover === 'vanpeltventures'
+  // Whether contextboard or vanpeltventures are active (they use light backgrounds like default)
+  const isLightBackground = currentHover === null || currentHover === 'contextboard' || currentHover === 'vanpeltventures'
 
   return (
     <div
-      className={`h-full bg-gradient-to-br ${content.backgroundColor} backdrop-blur-lg border border-white/50 rounded-3xl ${embedUrl ? 'p-0' : 'p-2 sm:p-4'} flex items-center gap-3 sm:gap-6 text-gray-900 shadow-2xl hover:shadow-white/20 hover:border-white/60 transition-all duration-1000 ease-in-out overflow-hidden relative group`}
+      className={`h-full bg-gradient-to-br ${content.backgroundColor} backdrop-blur-lg border border-white/50 rounded-3xl p-2 sm:p-4 flex items-center gap-3 sm:gap-6 text-gray-900 shadow-2xl hover:shadow-white/20 hover:border-white/60 transition-all duration-1000 ease-in-out overflow-hidden relative group`}
       style={{
         backgroundImage: content.backgroundImage,
         backgroundSize: 'cover',
@@ -266,104 +236,86 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
       )}
 
       {/* Mobile Layout */}
-      {embedUrl ? (
-        <iframe
-          className="absolute inset-0 z-10 w-full h-full md:hidden"
-          src={embedUrl}
-          frameBorder="0"
-          style={{ borderRadius: '24px', border: 'none' }}
-        />
-      ) : (
-        <div key={`mobile-${currentHover ?? 'default'}`} className="relative z-10 w-full md:hidden">
-          {/* Top section: Image + Title/Subtitle */}
-          <div className={`flex items-start gap-3 mb-3 transition-all duration-500 ${showPicture ? '' : 'justify-center'}`}>
-            {showPicture && (
-              <div className="flex-shrink-0 transition-all duration-500">
-                <div className="relative">
-                  <img
-                    src="/assets/me.png?v=4"
-                    alt="Baptiste Pierre"
-                    className="w-16 h-16 object-cover rounded-xl shadow-xl ring-2 ring-white/30"
-                    style={{ objectPosition: 'center 20%' }}
-                  />
-                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-lg"></div>
-                </div>
-              </div>
-            )}
-
-            {/* Title and subtitle container */}
-            <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
-              <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
-                {content.title}
-              </h1>
-
-              <p className={`text-sm mb-2 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
-                {content.subtitle}
-              </p>
-
-              <div className={`flex items-center gap-2 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-                <span className={`text-xs transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
-                <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
-                <span className={`text-xs font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
+      <div key={`mobile-${currentHover ?? 'default'}`} className="relative z-10 w-full md:hidden">
+        {/* Top section: Image + Title/Subtitle */}
+        <div className={`flex items-start gap-3 mb-3 transition-all duration-500 ${showPicture ? '' : 'justify-center'}`}>
+          {showPicture && (
+            <div className="flex-shrink-0 transition-all duration-500">
+              <div className="relative">
+                <img
+                  src="/assets/me.png?v=4"
+                  alt="Baptiste Pierre"
+                  className="w-16 h-16 object-cover rounded-xl shadow-xl ring-2 ring-white/30"
+                  style={{ objectPosition: 'center 20%' }}
+                />
+                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-lg"></div>
               </div>
             </div>
-          </div>
+          )}
 
-          {/* Bottom section: Full-width description */}
-          <div className={`hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`} style={{ animationDelay: '120ms' }}>
-            <p className={`text-xs leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
-              {content.description}
+          {/* Title and subtitle container */}
+          <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
+            <h1 className={`text-lg font-bold mb-1 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
+              {content.title}
+            </h1>
+
+            <p className={`text-sm mb-2 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
+              {content.subtitle}
             </p>
+
+            <div className={`flex items-center gap-2 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+              <span className={`text-xs transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
+              <span className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
+              <span className={`text-xs font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
+            </div>
           </div>
         </div>
-      )}
 
-      {/* Desktop/Tablet Layout */}
-      {embedUrl ? (
-        <iframe
-          className="absolute inset-0 z-10 w-full h-full hidden md:block"
-          src={embedUrl}
-          frameBorder="0"
-          style={{ borderRadius: '24px', border: 'none' }}
-        />
-      ) : (
-        <div key={`desktop-${currentHover ?? 'default'}`} className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
-        {/* Profile Picture - conditionally rendered */}
-        {showPicture && (
-          <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
-            <div className="relative">
-              <img
-                src="/assets/me.png?v=4"
-                alt="Baptiste Pierre"
-                className="w-36 h-36 lg:w-60 lg:h-60 xl:w-72 xl:h-72 object-cover rounded-2xl sm:rounded-3xl shadow-xl ring-2 sm:ring-4 ring-white/30"
-              />
-              <div className="absolute -bottom-2.5 -right-2.5 lg:-bottom-3 lg:-right-3 w-6 h-6 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 md:border-3 border-white shadow-lg"></div>
-            </div>
-          </div>
-        )}
-
-        {/* Dynamic Profile Info */}
-        <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
-          <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
-            {content.title}
-          </h1>
-
-          <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
-            {content.subtitle}
-          </p>
-
-          <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
-            <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
-            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
-          </div>
-
-          <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
+        {/* Bottom section: Full-width description */}
+        <div className={`hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`} style={{ animationDelay: '120ms' }}>
+          <p className={`text-xs leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
             {content.description}
           </p>
         </div>
+      </div>
+
+      {/* Desktop/Tablet Layout */}
+      <div key={`desktop-${currentHover ?? 'default'}`} className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
+      {/* Profile Picture - conditionally rendered */}
+      {showPicture && (
+        <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+          <div className="relative">
+            <img
+              src="/assets/me.png?v=4"
+              alt="Baptiste Pierre"
+              className="w-36 h-36 lg:w-60 lg:h-60 xl:w-72 xl:h-72 object-cover rounded-2xl sm:rounded-3xl shadow-xl ring-2 sm:ring-4 ring-white/30"
+            />
+            <div className="absolute -bottom-2.5 -right-2.5 lg:-bottom-3 lg:-right-3 w-6 h-6 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 md:border-3 border-white shadow-lg"></div>
+          </div>
         </div>
       )}
+
+      {/* Dynamic Profile Info */}
+      <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
+        <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
+          {content.title}
+        </h1>
+
+        <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
+          {content.subtitle}
+        </p>
+
+        <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+          <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
+          <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
+          <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
+        </div>
+
+        <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
+          {content.description}
+        </p>
+      </div>
+      </div>
     </div>
   )
 }

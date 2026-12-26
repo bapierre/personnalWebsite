@@ -13,7 +13,6 @@ export default function JsonLd() {
         'https://youtube.com/@vanpeltventures',
         'https://www.linkedin.com/in/baptiste-pierre-professional-it/',
         'https://github.com/bapierre',
-        'https://travelmaxing.app',
         'https://vanpelt.studio',
         'https://vanpeltventures.org',
       ],
