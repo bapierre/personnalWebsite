@@ -281,40 +281,40 @@ export default function DynamicHeroCard({ currentHover, lockedHover, onDismiss }
 
       {/* Desktop/Tablet Layout */}
       <div key={`desktop-${currentHover ?? 'default'}`} className="relative z-10 hidden md:flex items-center gap-3 sm:gap-6 w-full">
-      {/* Profile Picture - conditionally rendered */}
-      {showPicture && (
-        <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
-          <div className="relative">
-            <img
-              src="/assets/me.png?v=4"
-              alt="Baptiste Pierre"
-              className="w-36 h-36 lg:w-60 lg:h-60 xl:w-72 xl:h-72 object-cover rounded-2xl sm:rounded-3xl shadow-xl ring-2 sm:ring-4 ring-white/30"
-            />
-            <div className="absolute -bottom-2.5 -right-2.5 lg:-bottom-3 lg:-right-3 w-6 h-6 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 md:border-3 border-white shadow-lg"></div>
+        {/* Profile Picture - conditionally rendered */}
+        {showPicture && (
+          <div className={`flex-shrink-0 transition-all duration-500 ${showPicture ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+            <div className="relative">
+              <img
+                src="/assets/me.png?v=4"
+                alt="Baptiste Pierre"
+                className="w-36 h-36 lg:w-60 lg:h-60 xl:w-72 xl:h-72 object-cover rounded-2xl sm:rounded-3xl shadow-xl ring-2 sm:ring-4 ring-white/30"
+              />
+              <div className="absolute -bottom-2.5 -right-2.5 lg:-bottom-3 lg:-right-3 w-6 h-6 lg:w-8 lg:h-8 bg-green-500 rounded-full border-2 md:border-3 border-white shadow-lg"></div>
+            </div>
           </div>
+        )}
+
+        {/* Dynamic Profile Info */}
+        <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
+          <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
+            {content.title}
+          </h1>
+
+          <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
+            {content.subtitle}
+          </p>
+
+          <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
+            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
+            <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
+            <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
+          </div>
+
+          <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
+            {content.description}
+          </p>
         </div>
-      )}
-
-      {/* Dynamic Profile Info */}
-      <div className={`flex-1 hero-animate transition-all duration-500 ${showPicture ? 'text-left' : 'text-center'} ${isLightBackground ? 'text-gray-900' : 'text-white'}`}>
-        <h1 className={`text-lg sm:text-xl md:text-xl lg:text-2xl xl:text-3xl font-bold mb-2 sm:mb-3 md:mb-2 lg:mb-4 leading-tight transition-all duration-500 ${isLightBackground ? 'bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent' : 'text-white'}`}>
-          {content.title}
-        </h1>
-
-        <p className={`text-sm sm:text-sm md:text-sm lg:text-base xl:text-lg mb-1 sm:mb-2 md:mb-2 lg:mb-3 font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-700' : 'text-white/90'}`}>
-          {content.subtitle}
-        </p>
-
-        <div className={`flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4 mb-2 sm:mb-3 md:mb-2 lg:mb-4 transition-all duration-500 ${showPicture ? 'justify-start' : 'justify-center'}`}>
-          <span className={`text-xs sm:text-xs md:text-xs lg:text-sm transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.location}</span>
-          <span className={`w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-1.5 md:h-1.5 lg:w-2 lg:h-2 rounded-full transition-all duration-500 ${isLightBackground ? 'bg-gray-400' : 'bg-white/60'}`}></span>
-          <span className={`text-xs sm:text-xs md:text-xs lg:text-sm font-medium transition-all duration-500 ${isLightBackground ? 'text-gray-500' : 'text-white/80'}`}>{content.status}</span>
-        </div>
-
-        <p className={`text-xs sm:text-xs md:text-xs lg:text-sm xl:text-base leading-relaxed transition-all duration-500 ${isLightBackground ? 'text-gray-600' : 'text-white/80'}`}>
-          {content.description}
-        </p>
-      </div>
       </div>
     </div>
   )
