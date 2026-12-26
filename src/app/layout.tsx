@@ -21,17 +21,12 @@ export const metadata: Metadata = {
     'freelance developer',
   ],
   authors: [{ name: 'Baptiste Pierre' }],
-  metadataBase: new URL('https://vanpelt.io'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
-    url: 'https://vanpelt.io',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
       'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building Vanpelt Studio. Available for freelance projects worldwide.',
-    images: [{ url: 'https://vanpelt.io/assets/vanpeltVentures.png' }],
+    images: [{ url: '/assets/vanpeltVentures.png' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -39,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
       'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building Vanpelt Studio. Available for freelance projects worldwide.',
-    images: ['https://vanpelt.io/assets/vanpeltVentures.png'],
+    images: ['/assets/vanpeltVentures.png'],
   },
   icons: {
     icon: '/assets/logo.png',
