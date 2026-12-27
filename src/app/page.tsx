@@ -7,7 +7,6 @@ import MailCard from '@/components/bento/MailCard'
 import TravelCard from '@/components/bento/TravelCard'
 import MRRCard from '@/components/bento/MRRCard'
 import ContextBoardCard from '@/components/bento/ContextBoardCard'
-import NomadMaxingCard from '@/components/bento/NomadMaxingCard'
 import VanpeltVenturesCard from '@/components/bento/VanpeltVenturesCard'
 import { useHoverState } from '@/hooks/useHoverState'
 import { useTapToSelectHover } from '@/hooks/useScrollBasedHover'
@@ -69,15 +68,7 @@ export default function Home() {
 
         {/* Row 1 continues */}
 
-        {/* C1-F2 Merged: Nomad Maxing (4x2) */}
-        <div className="col-span-4 row-span-2">
-          <NomadMaxingCard
-            link="https://travelmaxing.app"
-            onMouseEnter={() => handleMouseEnter('nomadmaxing')}
-            onMouseLeave={() => handleMouseLeave()}/>
-        </div>
-
-        {/* G1-H2 Merged: Instagram (2x2) */}
+        {/* C1-D2 Merged: Instagram (2x2) */}
         <div className="col-span-2 row-span-2">
           <SocialCard
             platform="instagram"
@@ -87,8 +78,8 @@ export default function Home() {
           />
         </div>
 
-        {/* I1-M2 Merged: Vanpelt Studio (5x2) */}
-        <div className="col-span-5 row-span-2">
+        {/* E1-M2 Merged: Vanpelt Studio (9x2) */}
+        <div className="col-span-9 row-span-2">
           <ContextBoardCard
             link="https://vanpelt.studio"
             onMouseEnter={() => handleMouseEnter('contextboard')}
@@ -104,9 +95,8 @@ export default function Home() {
         </div>
 
         {/* Row 2 continues (A2, B2 are part of merged block above) */}
-        {/* C2-F2 are part of the Nomad Maxing block above */}
-        {/* G2-H2 are part of the Instagram block above */}
-        {/* I2-M2 are part of the VanpeltVentures block above */}
+        {/* C2-D2 are part of the Instagram block above */}
+        {/* E2-M2 are part of the Vanpelt Studio block above */}
         {/* N2-P2 are part of the placeholder block above */}
 
         {/* Row 3 */}
@@ -242,16 +232,8 @@ export default function Home() {
         </div>
 
         {/* Row 2 - Mail card continues, so only A2-F2 are available */}
-        {/* NomadMaxing Card - A2 to D2 (4 wide × 1 tall) */}
-        <div className="col-span-4 row-span-1">
-          <NomadMaxingCard
-            link="https://travelmaxing.app"
-            onMouseEnter={() => handleMouseEnter('nomadmaxing')}
-            onMouseLeave={() => handleMouseLeave()}/>
-        </div>
-
-        {/* YouTube Social Card - E2 to F2 (2 wide × 1 tall) */}
-        <div className="col-span-2 row-span-1">
+        {/* YouTube Social Card - A2 to F2 (6 wide × 1 tall) */}
+        <div className="col-span-6 row-span-1">
           <SocialCard
             platform="youtube"
             link="https://youtube.com/@vanpeltventures"
@@ -342,7 +324,6 @@ export default function Home() {
               const urls = {
                 'mail': 'mailto:baptiste@refinedware.com?subject=IT%20Project%20Inquiry&body=Hi%20Baptiste%2C%0A%0AI%20have%20an%20IT%20project%20and%20would%20like%20to%20discuss%20working%20with%20you.%0A%0A',
                 'contextboard': 'https://vanpelt.studio',
-                'nomadmaxing': 'https://travelmaxing.app',
                 'vanpeltventures': 'https://vanpeltventures.org',
                 'travel': 'https://x.com/VanpeltVentures',
                 'x': 'https://x.com/VanpeltVentures',
@@ -450,17 +431,6 @@ export default function Home() {
           </div>
 
           {/* Work Projects Stack */}
-          <div
-            className="h-32 cursor-pointer"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              selectCard('nomadmaxing')
-            }}
-          >
-            <NomadMaxingCard link="https://travelmaxing.app" />
-          </div>
-
           <div
             className="h-32 cursor-pointer"
             onClick={(e) => {

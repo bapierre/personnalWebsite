@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd'
 export const metadata: Metadata = {
   title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
   description:
-    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
+    'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building Vanpelt Studio. Available for freelance projects worldwide.',
   keywords: [
     'Vanpelt',
     'Baptiste Pierre',
@@ -14,7 +14,6 @@ export const metadata: Metadata = {
     'software engineer Belgium',
     'indie hacker',
     'entrepreneur',
-    'TravelMaxing',
     'Vanpelt Studio',
     'Vanpelt Ventures',
     'digital nomad',
@@ -22,25 +21,20 @@ export const metadata: Metadata = {
     'freelance developer',
   ],
   authors: [{ name: 'Baptiste Pierre' }],
-  metadataBase: new URL('https://vanpelt.io'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
-    url: 'https://vanpelt.io',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
-    images: [{ url: 'https://vanpelt.io/assets/vanpeltVentures.png' }],
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building Vanpelt Studio. Available for freelance projects worldwide.',
+    images: [{ url: '/assets/vanpeltVentures.png' }],
   },
   twitter: {
     card: 'summary_large_image',
     creator: '@VanpeltVentures',
     title: 'Baptiste Pierre (Vanpelt) · Remote IT Freelancer & Entrepreneur',
     description:
-      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building TravelMaxing and Vanpelt Studio. Available for freelance projects worldwide.',
-    images: ['https://vanpelt.io/assets/vanpeltVentures.png'],
+      'Baptiste Pierre, aka Vanpelt — remote IT freelancer, software engineer and indie entrepreneur building Vanpelt Studio. Available for freelance projects worldwide.',
+    images: ['/assets/vanpeltVentures.png'],
   },
   icons: {
     icon: '/assets/logo.png',

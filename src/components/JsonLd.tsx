@@ -5,7 +5,6 @@ export default function JsonLd() {
       '@type': 'Person',
       name: 'Baptiste Pierre',
       alternateName: 'Vanpelt',
-      url: 'https://vanpelt.io',
       jobTitle: 'Remote IT Freelancer & Software Engineer',
       sameAs: [
         'https://x.com/VanpeltVentures',
@@ -13,16 +12,9 @@ export default function JsonLd() {
         'https://youtube.com/@vanpeltventures',
         'https://www.linkedin.com/in/baptiste-pierre-professional-it/',
         'https://github.com/bapierre',
-        'https://travelmaxing.app',
         'https://vanpelt.studio',
         'https://vanpeltventures.org',
       ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Vanpelt',
-      url: 'https://vanpelt.io',
     },
   ]
 
